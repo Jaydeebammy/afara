@@ -1,7 +1,19 @@
 # Security policy
 
-Afara is experimental development software. Use only disposable local or staging
-WordPress installations; do not deploy this milestone to production.
+## Supported versions
+
+| Version | Supported |
+| ------- | --------- |
+| 1.0.x   | Yes       |
+
+## Reporting a vulnerability
+
+Please report vulnerabilities privately through GitHub's private vulnerability
+reporting on this repository, or by email to jesugoroye135@gmail.com. Don't open a
+public issue or publish an exploit. You'll get a reply within a few days, and a fix
+or mitigation plan once the report is confirmed.
+
+## How Afara protects a site
 
 AI access is off by default. Remote MCP requests require HTTPS, WordPress
 authentication, `manage_options` (normally an administrator), and an exact matching
@@ -12,26 +24,23 @@ source control or logs. Afara does not store connection credentials.
 
 The official WordPress MCP Adapter provides the HTTP transport. Afara's dedicated
 server exposes source inspection and guarded Elementor draft-editing abilities.
-Elementor writes additionally require safe mode off, write mode, staging/development,
-per-post edit permission and a current checksum; OAuth grants remain read-only.
+Elementor writes additionally require safe mode off, write mode, a staging or
+development environment (or an explicit `AFARA_ALLOW_PRODUCTION_EDITS` opt-in on
+production), per-post edit permission and a current checksum; OAuth grants remain read-only.
 Writes create a WordPress revision backup before using the Elementor document API. They opt out of default-server
 public meta-tools and generic REST ability exposure. File reads/listings retain
 narrow source scope, size/range limits and traversal/symlink/sensitive-name guards.
 Source-name filtering is defense in depth, not a secret scanner: administrators
 must not place secrets in otherwise readable source files.
 
-Read-only mode defaults to on and does not implement a PHP sandbox. **No arbitrary
-PHP execution, file writes, edits or deletions are implemented.** Future dangerous
-abilities require separate authorization and review of isolation, recovery,
-cross-site request risks and audit/credential handling.
+Read-only mode defaults to on. **Afara never executes arbitrary PHP and never
+writes, edits or deletes files.** These are left out by design, not hidden behind
+a setting.
 
 Trusted administrator-installed PHP can register additional servers or abilities;
 Afara cannot isolate other WordPress plugins. Configure trusted TLS termination
 and Authorization forwarding correctly. Never trust arbitrary forwarded headers.
 See [docs/MCP.md](docs/MCP.md) and [docs/TESTING.md](docs/TESTING.md).
-
-Report vulnerabilities privately to the repository owner through GitHub private
-vulnerability reporting if enabled. Do not publish active exploits.
 
 ## Quiet mode is not a security control
 

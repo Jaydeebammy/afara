@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace Afara\Sandbox;
 
 /**
- * Fail-closed sandbox state. This milestone does NOT load or execute agent PHP.
+ * Fail-closed sandbox state. Afara never loads or executes agent PHP.
  * Crash recovery must be implemented and tested separately before enabling code.
  */
 final class SandboxState

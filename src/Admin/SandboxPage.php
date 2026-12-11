@@ -48,11 +48,11 @@ final class SandboxPage
         <div class="wrap afara-admin">
           <?php Layout::navigation('afara-sandbox'); ?>
           <h1><?php esc_html_e('Sandbox', 'afara'); ?></h1>
-          <p><?php esc_html_e('Inspect the current sandbox state. Agent-written PHP loading is not implemented or enabled.', 'afara'); ?></p>
+          <p><?php esc_html_e('Inspect the current sandbox state. Afara never loads agent-written PHP.', 'afara'); ?></p>
           <div class="afara-card">
             <h2><?php esc_html_e('Safe mode', 'afara'); ?></h2>
             <p><strong><?php echo esc_html($safe ? __('On', 'afara') : __('Off (executor remains disabled)', 'afara')); ?></strong></p>
-            <p><?php esc_html_e('Safe mode is on by default and blocks Elementor edits. Leaving it allows draft edits only when Afara write mode and staging/development requirements also pass. This switch does not permit PHP execution or file writes. Future releases will require a separate reviewed execution gate.', 'afara'); ?></p>
+            <p><?php esc_html_e('Safe mode is on by default and blocks Elementor edits. Turning it off allows draft edits only when write mode is on and the site is staging or development (or AFARA_ALLOW_PRODUCTION_EDITS is set). This switch never permits PHP execution or file writes.', 'afara'); ?></p>
             <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
               <input type="hidden" name="action" value="afara_sandbox_mode">
               <input type="hidden" name="afara_mode" value="<?php echo esc_attr($safe ? 'leave' : 'enter'); ?>">
@@ -64,7 +64,7 @@ final class SandboxPage
             <h2><?php esc_html_e('Sandbox directory', 'afara'); ?></h2>
             <p><code><?php echo esc_html(SandboxState::path()); ?></code></p>
             <p><?php echo esc_html($exists ? __('Directory exists', 'afara') : __('Directory not prepared', 'afara')); ?></p>
-            <p><?php esc_html_e('This directory is inert: Afara does not load executable files from it. HTTP access protection must be verified for the chosen web server before any future executor is enabled.', 'afara'); ?></p>
+            <p><?php esc_html_e('This directory is inert: Afara does not load executable files from it.', 'afara'); ?></p>
           </div>
         </div>
         <?php

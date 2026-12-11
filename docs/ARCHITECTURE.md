@@ -16,17 +16,18 @@ The same gate is evaluated per request and per ability execution. Registration
 must not depend on a current user at REST initialization. Disabling Afara or
 changing the domain lock denies existing sessions as well as new connections.
 
-The dedicated server explicitly allowlists `afara/site-context`, `afara/read-file`
-and `afara/list-directory`, with no resources or prompts. These abilities opt out
+The dedicated server explicitly allowlists `afara/site-context`, `afara/read-file`,
+`afara/list-directory` and the three Elementor abilities, with no resources or prompts. These abilities opt out
 of both the generic REST Abilities endpoint and the adapter default server's
 public discovery/execution meta-tools. Source reads retain size/range limits,
 UTF-8 validation, theme/plugin scope, sensitive-name exclusions and symlink and
-traversal rejection. Read-only mode remains enabled by default; turning it off
-does not add write abilities. There is no arbitrary PHP execution.
+traversal rejection. Read-only mode is enabled by default; turning it off only
+unlocks the guarded Elementor draft edits. There is no arbitrary PHP execution.
 
 Elementor document/text/image abilities use the existing admin/domain gate,
 per-post edit permission, HTTPS and bounded inputs. Mutations additionally require
-a draft, a staging/development environment, write mode and safe mode off; read-only
+a draft, an editable environment (local, development or staging, or production
+with `AFARA_ALLOW_PRODUCTION_EDITS`), write mode and safe mode off; read-only
 OAuth tokens are rejected. A revision snapshot, stale checksum check and per-Afara
 document lock precede Elementor Document::save(). See ELEMENTOR.md.
 
@@ -39,8 +40,8 @@ source content. Server creation errors emit a code-only
 
 [Integration choices and official API references](MCP.md).
 
-## Future scope
+## Out of scope by design
 
-Sandbox recovery, audit logs, optional OAuth, Elementor editing and file mutations
-remain unimplemented. A folder boundary is not a PHP execution sandbox. No
-security guarantees are claimed for those future features.
+Afara does not execute arbitrary PHP, write or delete files, publish content, or
+change site settings on an agent's behalf. A folder boundary is not a PHP execution
+sandbox, so these capabilities are deliberately left out rather than gated.

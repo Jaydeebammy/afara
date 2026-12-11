@@ -77,6 +77,7 @@ namespace {
     $assert(!$documents->allowed(7, true), 'OAuth read scope never authorizes mutations');
     $property->setValue(null, false);
     $environment = 'production'; $assert(!$documents->allowed(7, true), 'production denied'); $environment = 'staging';
+    define('AFARA_ALLOW_PRODUCTION_EDITS', true); $environment = 'production'; $assert($documents->allowed(7, true), 'production allowed with explicit opt-in'); $environment = 'staging';
     $edit = false; $assert(!$documents->allowed(7, true), 'per-post capability'); $edit = true;
     $ssl = false; $assert(!$documents->allowed(7, true), 'HTTPS required'); $ssl = true;
     $post->post_status = 'publish'; $assert(!$documents->allowed(7, true), 'publishing prohibited'); $post->post_status = 'draft';

@@ -10,12 +10,12 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
-      - name: Build and validate installable staging ZIP
-        run: bash scripts/package-staging.sh "$RUNNER_TEMP/afara-staging.zip"
+      - name: Build and validate installable plugin ZIP
+        run: bash scripts/package.sh "$RUNNER_TEMP/afara.zip"
       - uses: actions/upload-artifact@v4
         with:
-          name: afara-staging-plugin
-          path: ${{ runner.temp }}/afara-staging.zip
+          name: afara-plugin
+          path: ${{ runner.temp }}/afara.zip
           if-no-files-found: error
           retention-days: 7
   unit:

@@ -25,24 +25,20 @@ final class AbilitiesPage
         $gate = new PermissionGate();
         $elementorReady = defined('ELEMENTOR_VERSION') && class_exists('Elementor\\Plugin');
         $writeReady = $gate->canWrite() && !\Afara\Sandbox\SandboxState::isSafeMode()
-            && in_array(wp_get_environment_type(), ['local', 'development', 'staging'], true);
+            && \Afara\Security\Environment::allowsEdits();
         $abilities = [
             ['afara/site-context', 'Read WordPress and PHP environment', 'Read', 'Administrator + domain lock', true],
-            ['afara/execute-php', 'Run arbitrary PHP', 'Write', 'Not implemented', false],
             ['afara/read-file', 'Read limited theme and plugin source files', 'Read', 'Administrator + domain lock', true],
             ['afara/list-directory', 'List limited theme and plugin directories', 'Read', 'Administrator + domain lock', true],
             ['afara/elementor-document', 'Read an Elementor document and checksum', 'Read', 'Administrator + edit_post + domain lock', true],
-            ['afara/elementor-update-text', 'Edit draft heading, text or button content', 'Write', 'Write mode + safe mode off + staging + edit_post', true],
-            ['afara/elementor-update-image', 'Replace draft image with a media attachment', 'Write', 'Write mode + safe mode off + staging + edit_post', true],
-            ['afara/write-file', 'Write a file', 'Write', 'Not implemented', false],
-            ['afara/edit-file', 'Edit a file', 'Write', 'Not implemented', false],
-            ['afara/delete-file', 'Delete a file', 'Write', 'Not implemented', false],
+            ['afara/elementor-update-text', 'Edit draft heading, text or button content', 'Write', 'Write mode + safe mode off + edit_post + editable environment', true],
+            ['afara/elementor-update-image', 'Replace draft image with a media attachment', 'Write', 'Write mode + safe mode off + edit_post + editable environment', true],
         ];
         ?>
         <div class="wrap afara-admin">
           <?php Layout::navigation('afara-abilities'); ?>
             <h1><?php esc_html_e('Abilities', 'afara'); ?></h1>
-            <p><?php esc_html_e('Abilities available to AI agents. Planned abilities stay unavailable until securely implemented.', 'afara'); ?></p>
+            <p><?php esc_html_e('Abilities available to AI agents. Write abilities only edit drafts and stay off until write mode is enabled.', 'afara'); ?></p>
             <?php if (!$gate->canRead()) : ?>
                 <div class="notice notice-warning inline"><p><?php esc_html_e('Afara is currently disabled for this account or the domain lock does not match.', 'afara'); ?></p></div>
             <?php endif; ?>
@@ -52,7 +48,7 @@ final class AbilitiesPage
                 <?php foreach ($abilities as [$name, $description, $access, $guard, $implemented]) :
                     $missingElementor = str_starts_with($name, 'afara/elementor-') && !$elementorReady;
                     $available = $implemented && $gate->canRead() && !$missingElementor && ($access !== 'Write' || $writeReady);
-                    $state = !$implemented ? 'Planned' : ($missingElementor ? 'Elementor inactive' : ($available ? 'Available locally' : 'Disabled'));
+                    $state = !$implemented ? 'Planned' : ($missingElementor ? 'Elementor inactive' : ($available ? 'Available' : 'Disabled'));
                     ?>
                     <tr>
                         <td><?php echo esc_html($state); ?></td>

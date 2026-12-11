@@ -1,6 +1,7 @@
 # Afara validation
 
-Use a disposable local/staging installation; never production.
+Automated tests run in CI on every push. Run the integration suite only against a
+fresh, disposable WordPress install.
 
 ## Isolated tests
 
@@ -21,7 +22,7 @@ Passwords without printing their values. It checks:
 
 - Anonymous, invalid-password and editor denial; administrator authentication.
 - Off-by-default behavior, exact domain lock, live disable/domain changes.
-- MCP initialization/session handling and discovery of exactly three tools.
+- MCP initialization/session handling and discovery of the exact tool allowlist.
 - Site-context, file reading and directory listing through the real adapter.
 - Schema validation, sensitive files, traversal, symlinks and unknown tools.
 - Default-server discovery/execution exclusion, credential revocation and no SSE.
@@ -43,16 +44,17 @@ WordPress HTTPS server variable. It exercises real Application Password/REST
 authentication and MCP, **not** a TLS handshake or real proxy configuration.
 Never deploy the router or tests to a live site. Test cleanup leaves Afara disabled.
 
-## Required real deployment validation
+## Deployment checklist
 
-On a disposable HTTPS staging installation with the actual web server and client:
+Before going live, run through these on an HTTPS staging copy of your site with
+the real web server and client:
 
 1. Verify activation and graceful missing/inactive/old-adapter status; off-by-default
    and read-only defaults; incorrect/empty hostname denial.
 2. Verify Connect's HTTPS/Application Password prerequisite messages and escaped
    endpoint, including plain permalinks and subdirectory installations.
 3. Configure a real MCP client or official remote bridge using [MCP.md](MCP.md).
-   Confirm initialization, discovery and representative calls for all three tools.
+   Confirm initialization, discovery and representative calls for each tool.
 4. Confirm anonymous/editor/invalid/revoked-password denial. Test switch and domain
    changes during an existing session and verify plaintext requests are denied.
 5. Verify the real TLS certificate chain, reverse-proxy HTTPS detection,
@@ -62,7 +64,7 @@ On a disposable HTTPS staging installation with the actual web server and client
    REST abilities endpoint remains unavailable for these abilities, and path/source
    policies still deny sensitive filenames, hidden entries, traversal and symlinks.
 7. Confirm the Connect page never labels local prerequisites as verified remote
-   connectivity and no write/PHP-execution tools appear.
+   connectivity and no file-write or PHP-execution tools appear.
 
 These deployment checks require a real installation and are not implied by the
 loopback suite or isolated tests passing.
@@ -77,5 +79,5 @@ hashes, published-page denial and read-only OAuth denial. The isolated suite als
 exercises backup/save failures, safe-mode entry, lock cleanup and input policies.
 
 The shared admin navigation and CSS use WordPress forms and no external assets.
-Test each page, save flow, keyboard focus and mobile viewport on your HTTPS staging
-site. Exact Figma comparison remains pending an accessible export or screenshots.
+Each page, save flow, keyboard focus state and mobile viewport should be checked
+on your HTTPS staging site.

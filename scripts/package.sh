@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-output="${1:-/tmp/afara-staging.zip}"
+output="${1:-/tmp/afara.zip}"
 mkdir -p "$(dirname "$output")"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 mkdir "$tmp/afara"
-cp afara.php "$tmp/afara/"
+cp afara.php LICENSE "$tmp/afara/"
 cp -R src assets "$tmp/afara/"
 cd "$tmp"
 zip -q -r "$output" afara
@@ -16,4 +16,4 @@ if unzip -Z1 "$output" | grep -E '(^|/)(tests|\.github|vendor|node_modules)/|(^|
   echo "Unexpected development or secret file in ZIP" >&2
   exit 1
 fi
-echo "Validated staging plugin ZIP: $output"
+echo "Validated plugin ZIP: $output"

@@ -18,7 +18,7 @@ namespace {
     if ($mode !== 'missing') {
         define('WP_MCP_VERSION', $mode === 'old' ? '0.7.0' : '0.7.1');
     }
-    define('AFARA_VERSION', '0.1.0');
+    define('AFARA_VERSION', '1.0.0');
     $options = [];
     $admin = false;
     $loggedIn = false;

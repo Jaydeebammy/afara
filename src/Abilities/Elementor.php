@@ -32,7 +32,7 @@ final class Elementor
             }
             wp_register_ability($name, [
                 'label' => __($write ? ($image ? 'Update Elementor image' : 'Update Elementor text') : 'Read Elementor document', 'afara'),
-                'description' => __($write ? 'Edit one existing classic widget on a draft post/page. Requires write mode, safe mode off, staging/development, Application Password authentication and a fresh document checksum. Creates a revision backup; never publishes.' : 'Read an editable Elementor post/page and its checksum before a controlled draft edit.', 'afara'),
+                'description' => __($write ? 'Edit one existing classic widget on a draft post/page. Requires write mode, safe mode off, an editable environment, Application Password authentication and a fresh document checksum. Creates a revision backup; never publishes.' : 'Read an editable Elementor post/page and its checksum before a controlled draft edit.', 'afara'),
                 'category' => 'afara',
                 'input_schema' => ['type' => 'object', 'properties' => $properties, 'required' => array_keys($properties), 'additionalProperties' => false],
                 'output_schema' => ['type' => 'object', 'properties' => $write ? [

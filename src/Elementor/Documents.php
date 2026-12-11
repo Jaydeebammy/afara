@@ -5,6 +5,7 @@ namespace Afara\Elementor;
 
 use Afara\Security\PermissionGate;
 use Afara\Sandbox\SandboxState;
+use Afara\Security\Environment;
 use Afara\OAuth\Http;
 
 /** Narrow adapter for classic Elementor documents. No raw post-meta writes to live documents. */
@@ -25,7 +26,7 @@ final class Documents
         }
         return !$write || ($this->gate->canWrite() && !SandboxState::isSafeMode()
             && !Http::isBearerAuthenticated()
-            && in_array(wp_get_environment_type(), ['local', 'development', 'staging'], true)
+            && Environment::allowsEdits()
             && $post->post_status === 'draft');
     }
 
@@ -50,7 +51,7 @@ final class Documents
     public function update(int $id, string $elementId, string $expected, string $operation, $value)
     {
         if (!$this->allowed($id, true)) {
-            return $this->error('afara_elementor_write_denied', 'Draft editing requires HTTPS, write mode, safe mode off and a staging/development site. OAuth grants remain read-only.');
+            return $this->error('afara_elementor_write_denied', 'Draft editing requires HTTPS, write mode, safe mode off, and a staging or development site (or AFARA_ALLOW_PRODUCTION_EDITS on production). OAuth grants remain read-only.');
         }
         if (!preg_match('/\A[a-f0-9]{64}\z/D', $expected) || !preg_match('/\A[a-zA-Z0-9_-]{1,64}\z/D', $elementId)) {
             return $this->error('afara_elementor_input', 'A valid document checksum and element ID are required.');

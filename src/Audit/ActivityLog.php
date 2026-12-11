@@ -13,8 +13,8 @@ namespace Afara\Audit;
  * Repeated identical refusals within COLLAPSE_SECONDS are counted on one entry,
  * so a burst of bad requests can't push real activity out of the log.
  *
- * Intended for staging. A dedicated database table is preferable for
- * high-volume sites, where concurrent option updates can lose entries.
+ * Stored as a capped, non-autoloaded option. On very high-volume sites,
+ * concurrent requests can occasionally drop an entry.
  */
 final class ActivityLog
 {

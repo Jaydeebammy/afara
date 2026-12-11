@@ -25,12 +25,14 @@ The integration follows the official **v0.7.1** release APIs, reviewed on 2026-1
   `show_in_rest = false` continues to exclude the generic REST abilities endpoint.
 - [Client bridge](https://github.com/WordPress/mcp-adapter/blob/v0.7.1/docs/guides/cli-usage.md):
   `@automattic/mcp-wordpress-remote` translates a client's local STDIO connection
-  to authenticated HTTP. WordPress Application Passwords are the supported
-  credential; Afara adds no custom password or token store and no OAuth server.
+  to authenticated HTTP. WordPress Application Passwords are the default
+  credential. Afara also offers optional OAuth 2.1 sign-in, described in
+  [SECURITY.md](../SECURITY.md#oauth-sign-in).
 
 ## Connect
 
-1. Use a disposable staging WordPress site served through HTTPS. Install and
+1. Use a WordPress site served through HTTPS (trying it on staging first is
+   recommended). Install and
    activate the official adapter plugin and Afara. The adapter is optional for
    Afara's admin screens and local ability registration, but required for MCP.
 2. In Afara Settings, enter the exact `home_url()` hostname and enable AI access.
@@ -65,8 +67,10 @@ The integration follows the official **v0.7.1** release APIs, reviewed on 2026-1
    available. Do not commit real credentials or include them in URLs or logs.
 6. Let the client perform `initialize` and `notifications/initialized`, preserve
    the negotiated protocol headers and any `Mcp-Session-Id`, then request
-   `tools/list`. MCP tool names are `afara-site-context`, `afara-read-file` and
-   `afara-list-directory`; the adapter replaces the abilities' slash with a hyphen.
+   `tools/list`. MCP tool names are `afara-site-context`, `afara-read-file`,
+   `afara-list-directory`, `afara-elementor-document`, `afara-elementor-update-text`
+   and `afara-elementor-update-image`; the adapter replaces the abilities' slash
+   with a hyphen.
 
 The server ID is `afara`, REST namespace `afara/v1`, route `mcp`. There are no resources, prompts, generic execute-ability meta-tools, file mutations or arbitrary PHP execution on this server. Three additional Elementor tools provide document inspection and guarded draft text/image edits; see [ELEMENTOR.md](ELEMENTOR.md). The Connect page reports local prerequisites,
 **not** a successful remote connection or an endpoint probe.

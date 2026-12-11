@@ -8,9 +8,10 @@ widgets, templates, global widgets and arbitrary controls are outside this scope
 
 ## Setup and use
 
-1. Install the packaged Afara ZIP, official MCP Adapter 0.7.1+, and Elementor on a
-   disposable HTTPS staging site. Set `WP_ENVIRONMENT_TYPE` to `staging`,
-   `development`, or `local` in the site's trusted configuration.
+1. Install the Afara release ZIP, official MCP Adapter 0.7.1+, and Elementor on an
+   HTTPS site. Edits are allowed when `WP_ENVIRONMENT_TYPE` is `staging`,
+   `development`, or `local`. On a production site, opt in explicitly by adding
+   `define('AFARA_ALLOW_PRODUCTION_EDITS', true);` to `wp-config.php`.
 2. Enable Afara and set its exact domain lock. Authenticate with an administrator's
    dedicated Application Password. WordPress core handles credential revocation.
 3. In Settings, turn off Read-only mode; in Sandbox, leave safe mode. These are
@@ -27,14 +28,13 @@ widgets, templates, global widgets and arbitrary controls are outside this scope
 The MCP adapter converts slashes in these ability names to hyphens. The read tool
 also requires authenticated administrator and `edit_post` permissions. The two
 write tools additionally require a draft post/page, write mode, safe mode off,
-HTTPS, and a nonproduction environment. Images must be accessible JPEG, PNG, GIF,
+HTTPS, and an editable environment (see step 1). Images must be accessible JPEG, PNG, GIF,
 WebP or AVIF attachments with HTTPS URLs. Text is plain UTF-8, bounded to 16384
 bytes and escaped; shortcode brackets and dynamically bound fields are rejected.
 
 Each change updates exactly one existing widget, preserving siblings, structure
 and other controls. There is no insertion, deletion, publishing, arbitrary CSS,
-HTML, URL input, file mutation or PHP execution API. The old file-writing primitive
-remains local-only and is not exposed by these tools.
+HTML, URL input, file mutation or PHP execution API.
 
 ## Backup and failure behavior
 
@@ -57,16 +57,10 @@ Save/verification failures enable safe mode and retain the backup revision. Afar
 does not blindly overwrite the document during automatic rollback. Inspect the
 revision and restore/review through Elementor's history workflow or an authorized
 site recovery procedure before re-enabling writes. Test recovery with your exact
-Elementor version and add-ons on staging; this milestone is not a production
-transaction/recovery guarantee.
+Elementor version and add-ons on staging before enabling edits on a live site.
 
-## UI and deployment validation
+## Before enabling edits on a live site
 
-The packaged plugin has shared navigation, responsive forms and explicit access
-status. Exact Figma frame matching has not been verified: the supplied Figma URL
-is inaccessible from the cloud environment. Screenshots or an accessible export
-are required to finish visual comparison.
-
-On your actual staging site test keyboard/mobile layouts, saving settings,
-Application Password revocation, real TLS/proxy forwarding, Elementor preview,
-revision recovery and all write-denial states before normal deployment.
+On staging, check saving settings, Application Password revocation, TLS and proxy
+forwarding, Elementor preview, revision recovery and every write-denial state with
+your exact theme and add-ons. Then set `AFARA_ALLOW_PRODUCTION_EDITS` on production.
